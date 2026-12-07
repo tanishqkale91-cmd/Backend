@@ -23,3 +23,5 @@ cloudinary.config({
         fs.unlinkSync(localFilepath) // remove the locally saved temporary file as the upload operation got failed 
        }
     }
+
+    export default cloudinary
