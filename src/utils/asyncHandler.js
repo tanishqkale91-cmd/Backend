@@ -4,8 +4,8 @@
 // Fayda: har controller mein baar baar try/catch nahi likhna padta.
 
 const asyncHandler = (requestHandler) => {
-    (req,res,next) => {
-       return Promise.resolve(requestHandler(req,res,next)).catch((err) => next(err)) // If Promise is Rejected then catch cathes it and passes it and Passes it to next Aur jo next hai sidha error handling middleware pe jata hai
+   return (req,res,next) => {
+        Promise.resolve(requestHandler(req,res,next)).catch((err) => next(err)) // If Promise is Rejected then catch cathes it and passes it and Passes it to next Aur jo next hai sidha error handling middleware pe jata hai
     }
 }
 
